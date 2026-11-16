@@ -13,7 +13,7 @@ class Money(models.Model):
         related_name="money",
     )
     amount = models.DecimalField(
-        "saldo inicial",
+        "opening balance",
         max_digits=12,
         decimal_places=2,
         validators=[MinValueValidator(Decimal("0.00"))],
