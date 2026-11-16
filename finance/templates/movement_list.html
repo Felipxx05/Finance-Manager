@@ -1,0 +1,24 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<h1>Movements</h1>
+
+{% if movements %}
+    <div class="movement-list">
+        {% for movement in movements %}
+            <article class="movement-item">
+                <div>
+                    <h2><a href="{% url 'movement_detail' movement.id %}">{{ movement.description }}</a></h2>
+                    <p class="movement-meta">{{ movement.get_movement_type_display }} · {{ movement.date }}</p>
+                </div>
+                <span class="movement-amount {{ movement.movement_type }}">
+                    {% if movement.movement_type == "expense" %}-{% else %}+{% endif %}{{ movement.amount|floatformat:2 }}
+                </span>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="muted">No movements found.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<article class="hero-card">
+    <h1>Take control of your finances.</h1>
+    <p>Track your income and expenses, and see your balance at a glance.</p>
+    <div class="hero-actions">
+        <a href="{% url 'signup' %}" role="button">Get started</a>
+        <a href="{% url 'login' %}" role="button" class="secondary">Log in</a>
+    </div>
+</article>
+{% endblock %}

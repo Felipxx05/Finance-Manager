@@ -1,0 +1,35 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<header class="page-heading">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="muted">A quick look at your money.</p>
+    </div>
+    <a href="{% url 'add_movement' %}" role="button">Add movement</a>
+</header>
+
+<article class="balance-card">
+    <small>Current balance</small>
+    <p class="balance-value">{{ current_balance|floatformat:2 }}</p>
+</article>
+
+<h2 class="section-heading">Recent movements</h2>
+{% if recent_movements %}
+    <div class="movement-list">
+        {% for recent_movement in recent_movements %}
+            <article class="movement-item">
+                <div>
+                    <h2>{{ recent_movement.description }}</h2>
+                    <p class="movement-meta">{{ recent_movement.get_movement_type_display }} · {{ recent_movement.date }}</p>
+                </div>
+                <span class="movement-amount {{ recent_movement.movement_type }}">
+                    {% if recent_movement.movement_type == "expense" %}-{% else %}+{% endif %}{{ recent_movement.amount|floatformat:2 }}
+                </span>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="muted">No movements yet. Add one to get started.</p>
+{% endif %}
+{% endblock %}

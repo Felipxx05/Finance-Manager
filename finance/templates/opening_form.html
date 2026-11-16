@@ -1,0 +1,13 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<article class="form-card">
+    <h1>Set your starting balance</h1>
+    <p class="muted">Enter the amount of money you have now.</p>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save balance</button>
+    </form>
+</article>
+{% endblock %}

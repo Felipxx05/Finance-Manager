@@ -1,0 +1,18 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<article class="form-card">
+    <h1>{{ movement.description }}</h1>
+    <p class="muted">{{ movement.get_movement_type_display }} · {{ movement.date }}</p>
+    <p class="detail-amount movement-amount {{ movement.movement_type }}">
+        {% if movement.movement_type == "expense" %}-{% else %}+{% endif %}{{ movement.amount|floatformat:2 }}
+    </p>
+    <div class="detail-actions">
+        <a role="button" href="{% url 'update_movement' movement.id %}">Edit movement</a>
+        <form method="post" action="{% url 'delete_movement' movement.id %}" onsubmit="return confirm('Are you sure you want to delete this movement?');">
+            {% csrf_token %}
+            <button type="submit" class="secondary">Delete movement</button>
+        </form>
+    </div>
+</article>
+{% endblock %}

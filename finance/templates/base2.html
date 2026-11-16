@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Manager</title>
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <link rel="stylesheet" href="{% static 'finance/styles.css' %}">
+</head>
+<body> 
+    <nav class="site-nav">
+        <ul>
+            <li>
+                <a class="site-brand" href="{% url 'finance' %}">Finance Manager</a>
+            </li>
+            <li>
+                <a href="{% url 'movement_list' %}">Movements</a>
+            </li>
+            <li>
+                <a href="{% url 'logout' %}">Logout</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container page-shell">
+    {% block content %}
+    {% endblock %}
+    </main>
+</body>
+</html>

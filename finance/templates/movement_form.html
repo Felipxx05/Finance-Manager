@@ -1,0 +1,12 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<article class="form-card">
+    <h1>Add movement</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save movement</button>
+    </form>
+</article>
+{% endblock %}
