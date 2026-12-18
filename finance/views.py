@@ -2,9 +2,7 @@ from decimal import Decimal
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from django.contrib.auth.models import User
 from django.contrib.auth import login, logout, authenticate
-from django.db import IntegrityError
 from django.db.models import Sum
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
@@ -16,23 +14,16 @@ def index(request):
     return render(request, 'index.html')
 
 def signup(request):
-    context = {'form':UserCreationForm}
-    if request.method == 'GET':
-        return render(request, 'signup.html', context)
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('opening_balance')
     else:
-        
-            if request.POST['password1'] == request.POST['password2']:
-                try:
-                    user = User.objects.create_user(username=request.POST['username'], password=request.POST['password2'])
-                    user.save()
-                    login(request, user)
-                    return redirect('opening_balance')
-                except IntegrityError:
-                    context['error_user'] = "The username already exists"
-                    return render(request, 'signup.html', context)
-            else:
-                context['error_passw'] = "The passwords do not match"
-                return render(request, 'signup.html', context)
+        form = UserCreationForm()
+
+    return render(request, 'signup.html', {'form': form})
 
 def signout(request):
     logout(request)

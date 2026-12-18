@@ -8,6 +8,71 @@ from django.urls import reverse
 from .models import Money, Movement
 
 
+class SignupViewTests(TestCase):
+    def test_valid_signup_creates_user_and_logs_in(self):
+        response = self.client.post(
+            reverse("signup"),
+            {
+                "username": "new-finance-user",
+                "password1": "R7!qLm2#vX9p",
+                "password2": "R7!qLm2#vX9p",
+            },
+        )
+
+        self.assertRedirects(response, reverse("opening_balance"))
+        self.assertTrue(
+            get_user_model().objects.filter(username="new-finance-user").exists()
+        )
+
+    def test_short_password_is_rejected(self):
+        response = self.client.post(
+            reverse("signup"),
+            {
+                "username": "short-password-user",
+                "password1": "Ab1!",
+                "password2": "Ab1!",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(
+            get_user_model().objects.filter(username="short-password-user").exists()
+        )
+        self.assertContains(response, "This password is too short")
+
+    def test_numeric_password_is_rejected(self):
+        response = self.client.post(
+            reverse("signup"),
+            {
+                "username": "numeric-password-user",
+                "password1": "12345678",
+                "password2": "12345678",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(
+            get_user_model().objects.filter(username="numeric-password-user").exists()
+        )
+        self.assertContains(response, "entirely numeric")
+
+    def test_mismatched_passwords_are_rejected(self):
+        response = self.client.post(
+            reverse("signup"),
+            {
+                "username": "mismatch-user",
+                "password1": "R7!qLm2#vX9p",
+                "password2": "Different7!",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(
+            get_user_model().objects.filter(username="mismatch-user").exists()
+        )
+        self.assertContains(response, "The two password fields didn")
+
+
 class OpeningBalanceViewTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(
