@@ -19,7 +19,7 @@ Aplicacion web desarrollada con Django para registrar ingresos, gastos y consult
 - Python
 - Django
 - SQLite
-- Pico CSS
+- CSS
 - WhiteNoise
 - dj-database-url
 
