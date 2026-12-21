@@ -4,10 +4,42 @@
     --pico-primary-focus: rgba(36, 116, 86, 0.2);
     --pico-primary-inverse: #fff;
     --pico-border-radius: 0.85rem;
+    --page-background: #f4f7f5;
+    --surface-background: #fff;
+    --surface-border: #e4ebe6;
+    --surface-shadow: 0 6px 20px rgba(30, 65, 48, 0.05);
+    --card-shadow: 0 10px 28px rgba(30, 65, 48, 0.06);
+    --brand-color: #183c30;
+    --muted-color: #64736b;
+    --body-copy-color: #596960;
+    --income-color: #20734f;
+    --expense-color: #b5473c;
+    --error-color: #b42318;
+    color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --pico-primary: #70c99b;
+        --pico-primary-hover: #91ddb3;
+        --pico-primary-focus: rgba(112, 201, 155, 0.25);
+        --pico-primary-inverse: #10251b;
+        --page-background: #111815;
+        --surface-background: #1b2520;
+        --surface-border: #34443b;
+        --surface-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+        --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+        --brand-color: #d7eee1;
+        --muted-color: #a9b9af;
+        --body-copy-color: #c1d0c7;
+        --income-color: #75d6a0;
+        --expense-color: #ff9386;
+        --error-color: #ff9a91;
+    }
 }
 
 body {
-    background: #f4f7f5;
+    background: var(--page-background);
 }
 
 nav.site-nav {
@@ -15,10 +47,10 @@ nav.site-nav {
     max-width: 900px;
     margin: 1rem auto 0;
     padding: 0.35rem 1rem;
-    background: #fff;
-    border: 1px solid #e4ebe6;
+    background: var(--surface-background);
+    border: 1px solid var(--surface-border);
     border-radius: var(--pico-border-radius);
-    box-shadow: 0 6px 20px rgba(30, 65, 48, 0.05);
+    box-shadow: var(--surface-shadow);
 }
 
 nav.site-nav ul {
@@ -27,7 +59,7 @@ nav.site-nav ul {
 }
 
 .site-brand {
-    color: #183c30;
+    color: var(--brand-color);
     font-weight: 700;
     text-decoration: none;
 }
@@ -51,26 +83,26 @@ nav.site-nav ul {
 }
 
 .muted {
-    color: #64736b;
+    color: var(--muted-color);
 }
 
 .hero-card,
 .form-card,
 .balance-card,
 .movement-item {
-    border: 1px solid #e3ebe5;
-    box-shadow: 0 10px 28px rgba(30, 65, 48, 0.06);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--card-shadow);
 }
 
 .hero-card {
     margin-top: 2rem;
     padding: clamp(1.5rem, 5vw, 3.5rem);
-    background: #fff;
+    background: var(--surface-background);
 }
 
 .hero-card p {
     max-width: 38rem;
-    color: #596960;
+    color: var(--body-copy-color);
 }
 
 .hero-actions {
@@ -119,7 +151,7 @@ nav.site-nav ul {
     gap: 1rem;
     margin: 0;
     padding: 1rem 1.25rem;
-    background: #fff;
+    background: var(--surface-background);
 }
 
 .movement-item h2,
@@ -133,7 +165,7 @@ nav.site-nav ul {
 
 .movement-meta {
     margin-top: 0.3rem !important;
-    color: #64736b;
+    color: var(--muted-color);
     font-size: 0.9rem;
 }
 
@@ -143,18 +175,18 @@ nav.site-nav ul {
 }
 
 .movement-amount.income {
-    color: #20734f;
+    color: var(--income-color);
 }
 
 .movement-amount.expense {
-    color: #b5473c;
+    color: var(--expense-color);
 }
 
 .form-card {
     max-width: 560px;
     margin: 1.5rem auto;
     padding: clamp(1.25rem, 4vw, 2rem);
-    background: #fff;
+    background: var(--surface-background);
 }
 
 .form-card h1 {
@@ -167,7 +199,7 @@ nav.site-nav ul {
 }
 
 .form-error {
-    color: #b42318;
+    color: var(--error-color);
 }
 
 .detail-amount {
