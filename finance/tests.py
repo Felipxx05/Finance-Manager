@@ -110,7 +110,7 @@ class MovementBalanceTests(TestCase):
         )
 
     def test_dashboard_adds_income_and_subtracts_expenses(self):
-        Movement.objects.create(
+        income = Movement.objects.create(
             money=self.money,
             movement_type=Movement.Type.INCOME,
             amount=Decimal("50.00"),
@@ -132,6 +132,10 @@ class MovementBalanceTests(TestCase):
         self.assertContains(response, "Salario")
         self.assertContains(response, "Expense")
         self.assertContains(response, "Supermercado")
+        self.assertContains(
+            response,
+            f'href="{reverse("movement_detail", args=[income.pk])}"',
+        )
 
     def test_new_movement_is_saved_to_logged_in_users_money(self):
         response = self.client.post(

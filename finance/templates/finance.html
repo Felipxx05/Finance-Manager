@@ -20,7 +20,7 @@
         {% for recent_movement in recent_movements %}
             <article class="movement-item">
                 <div>
-                    <h2>{{ recent_movement.description }}</h2>
+                    <h2><a href="{% url 'movement_detail' recent_movement.id %}">{{ recent_movement.description }}</a></h2>
                     <p class="movement-meta">{{ recent_movement.get_movement_type_display }} · {{ recent_movement.date }}</p>
                 </div>
                 <span class="movement-amount {{ recent_movement.movement_type }}">
